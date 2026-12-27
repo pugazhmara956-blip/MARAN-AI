@@ -1,0 +1,78 @@
+name: Build MARAN AI Debug APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Test & Build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: 1. Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Configure JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 3. Install Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0 platform-tools'
+
+      - name: 4. Configure Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: 5. Grant execute permission to Gradle wrapper
+        run: chmod +x gradlew
+
+      - name: 6. Run Unit Tests
+        id: unit_tests
+        run: ./gradlew testDebugUnitTest --stacktrace --no-daemon
+
+      - name: 7. Build Debug APK
+        id: build_apk
+        run: ./gradlew assembleDebug --stacktrace --no-daemon
+
+      - name: 8. Verify APK Output
+        id: verify_apk
+        run: |
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "::error::Expected APK not found at $APK_PATH"
+            exit 1
+          fi
+          SIZE=$(du -h "$APK_PATH" | cut -f1)
+          echo "apk_size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "apk_path=$APK_PATH" >> "$GITHUB_OUTPUT"
+          ls -lh "$APK_PATH"
+
+      - name: 9. Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARAN-AI-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: 10. Publish Build Summary
+        if: always()
+        run: |
+          {
+            echo "## MARAN AI Build Report"
+            echo ""
+            echo "| Step | Result |"
+            echo "|------|--------|"
+            echo "| Unit Tests | ${{ steps.unit_tests.outcome }} |"
+            echo "| Debug APK Build | ${{ steps.build_apk.outcome }} |"
+            echo "| APK Size | ${{ steps.verify_apk.outputs.apk_size || 'N/A' }} |"
+            echo "| Artifact Name | \`MARAN-AI-debug-apk\` |"
+          } >> "$GITHUB_STEP_SUMMARY"

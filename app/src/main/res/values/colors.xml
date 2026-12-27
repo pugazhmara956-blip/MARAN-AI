@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Deep obsidian dark glassmorphism palette -->
+    <color name="bg_obsidian">#060913</color>
+    <color name="bg_surface">#0C1224</color>
+    <color name="bg_glass">#B3111932</color>
+    <color name="bg_glass_strong">#D9151F3E</color>
+    <color name="bg_glass_soft">#66162040</color>
+    <color name="stroke_glass">#385D82FF</color>
+    <color name="stroke_subtle">#26FFFFFF</color>
+
+    <!-- Blue / Purple / Cyan accent lighting -->
+    <color name="accent_blue">#3B82F6</color>
+    <color name="accent_cyan">#22D3EE</color>
+    <color name="accent_purple">#8B5CF6</color>
+    <color name="accent_indigo">#6366F1</color>
+
+    <!-- Semantic status colors -->
+    <color name="status_success">#10B981</color>
+    <color name="status_warning">#F59E0B</color>
+    <color name="status_danger">#EF4444</color>
+    <color name="status_danger_bg">#33EF4444</color>
+
+    <!-- Text hierarchy -->
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#B0BDD6</color>
+    <color name="text_muted">#6E7C99</color>
+
+    <!-- Chat bubbles -->
+    <color name="bubble_user">#2A3B8F</color>
+    <color name="bubble_ai">#CC111932</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
+</resources>

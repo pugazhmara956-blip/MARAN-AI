@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MARAN AI</string>
+    <string name="brand_subtitle">BY MARAN TECH</string>
+    <string name="notification_listener_label">MARAN AI Notification Reader (Optional)</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_hub">Hub</string>
+    <string name="nav_auto">Auto</string>
+    <string name="nav_memory">Memory</string>
+
+    <string name="emergency_stop">STOP</string>
+    <string name="voice_title">MARAN Voice</string>
+    <string name="settings_title">Settings &amp; Permissions</string>
+</resources>
